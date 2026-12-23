@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "colab-editor",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "Editor", "class_name": "Editor" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Editor"] }],
+  "dev": { "port": 3000 }
+}
