@@ -4,6 +4,8 @@
 </div>
 This is demo for collaborative editor using Quill Editor, React and [Yjs](https://github.com/yjs/yjs), running on Cloudflare Workers.
 
+Demo: https://colab-editor.ducmai.me
+
 # How it works
 - `src`: the React app. Yjs merges the edits, so people can type at the same time without conflicts.
 - `worker`: a Cloudflare Worker. One Durable Object keeps the document, saves it to its SQLite storage and syncs all clients over WebSocket (`/api/editor`).
